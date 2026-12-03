@@ -1,0 +1,33 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup and temporary files
+*.bak
+*.tmp
+.env
+.env.*
+!.env.example
+
+db.sqlite3
+db.sqlite3_backup
+fts_data.json
+
+__pycache__/
+*.py[cod]
+
+venv/
+.venv/
+env/
+
+media/
