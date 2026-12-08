@@ -5,22 +5,24 @@ from mainapp.models import*
 # Create your views here.
 def admindash(request):
     if 'adminid' not in request.session:
-        messages.error(request,"Please login first")
+        messages.error(request, "Please login first")
         return redirect('adminlogin')
-    adminid= request.session.get('adminid')
-    file_count=File.objects.all().count()
-    total_dept=Department.objects.all().count()
-    total_emp=Employee.objects.all().count()
-    pending_files=File.objects.filter(status="OPEN").count()
-    context={
-        'adminid':adminid,
-        'file_count':file_count,
-        'total_dept':total_dept,
-        'total_emp':total_emp,
-        'pending_files':pending_files
-    }
-    return render(request,"admindash.html",context)
+    adminid = request.session.get('adminid')
+    file_count = File.objects.all().count()
+    total_dept = Department.objects.all().count()
+    total_emp = Employee.objects.all().count()
+    pending_files = File.objects.filter(status="OPEN").count()
+    recent_files = File.objects.all().order_by('-id')[:5]  # Latest 5 files
 
+    context = {
+        'adminid': adminid,
+        'file_count': file_count,
+        'total_dept': total_dept,
+        'total_emp': total_emp,
+        'pending_files': pending_files,
+        'recent_files': recent_files,  # Ye add kiya
+    }
+    return render(request, "admindash.html", context)
 def adminlogout(request):
     if 'adminid' in request.session:
         del request.session['adminid']

@@ -4,23 +4,29 @@ from mainapp.models import*
 from django.db.models import Q
 
 # Create your views here.
+
 def empdash(request):
     if 'eid' not in request.session:
-        messages.error(request,"Please login first")
+        messages.error(request, "Please login first")
         return redirect('userlogin')
-    eid= request.session.get('eid')
-    emp=Employee.objects.get(email=eid)
-    file_init=File.objects.filter(initiated_by=emp).count()
-    pending_files=File.objects.filter(current_holder=emp,status="OPEN").count()
-    closed_files=File.objects.filter(initiated_by=emp,status="CLOSE").count()
-    context={
-        'eid':eid,
-        'emp':emp,
-        'file_init':file_init,
-        'pending_files':pending_files,
-        'closed_files':closed_files,
+    eid = request.session.get('eid')
+    emp = Employee.objects.get(email=eid)
+    file_init = File.objects.filter(initiated_by=emp).count()
+    pending_files = File.objects.filter(current_holder=emp, status="OPEN").count()
+    closed_files = File.objects.filter(initiated_by=emp, status="CLOSE").count()
+    my_files = File.objects.filter(current_holder=emp, status="OPEN").order_by('-id')[:5]  # Latest 5 pending files
+
+    context = {
+        'eid': eid,
+        'emp': emp,
+        'file_init': file_init,
+        'pending_files': pending_files,
+        'closed_files': closed_files,
+        'my_files': my_files,  # Ye add kiya
     }
-    return render(request,"empdash.html",context)
+    return render(request, "empdash.html", context)
+
+
 def emplogout(request):
     if 'eid' in request.session:
         del request.session['eid']

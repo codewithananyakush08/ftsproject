@@ -1,105 +1,95 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>FTS</title>
-    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTS - Admin Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
-    <div class="container-fluid" style="height:100vh;">
-        <!-- outer start -->
-        <div class="row h-100 align-items-center">
-            <div class="col-sm-8 mx-auto border-top border-success border-3 rounded-4">
-                <!-- left start -->
-                <div class="row">
-                    <div class="col-sm-6   rightpart p-4 rounded-start-4">
-                        <div class="row ">
-                            <div class="col-sm-9 mt-4">
-                                <div class="card  align-items-center px-2 py-1" style="width: 5rem;">
-                                    <img src="{% static 'img/leaf1.png' %}" alt="leaf" style="width:3rem;">
-                                </div>
-                            </div>
-                            <div class="col-sm-3">
-                            </div>
-                        </div>
-                        <h1> <b class="written">Admin Login</b></h1>
-                        <p>Admin can manage employees, departments, file records, tracking and movement workflow. and
-                            real-time tracking.</p>
 
-                    </div>
-                    <!-- left end -->
-                    <!-- right start -->
-                    <div class="col-sm-6 rounded-end-4 p-3  form-box ">
-                        <div class="row">
-                            <div class="col-sm-4 green p-1 my-3 ms-3 border"><span style="color:#066533"><b>&nbsp;Administrator Area
-                                        </b></span></div>
-                            <div class="col-sm-7"></div>
+<body>
+    <div class="container-fluid min-vh-100 d-flex align-items-center py-3 py-md-4">
+        <div class="row w-100 mx-0">
+            <div class="col-12 col-md-10 col-lg-8 mx-auto border-top border-success border-3 rounded-4 overflow-hidden shadow p-0">
+                <div class="row g-0">
+                    <!-- Left part start -->
+                    <div class="col-12 col-md-6 rightpart p-4">
+                        <div class="mt-2 mt-md-4 mb-3">
+                            <div class="card align-items-center px-2 py-1" style="width: 5rem;">
+                                <img src="{% static 'img/leaf1.png' %}" alt="leaf" style="width:3rem;">
+                            </div>
                         </div>
-                        <h3>Welcome Admin</h3>
-                        <p> Please select your login type to continue</p>
+                        <h1 class="h3 mb-2"><b class="written">Admin Login</b></h1>
+                        <p class="small mb-0">Admin can manage employees, departments, file records, tracking and movement workflow, and real-time tracking.</p>
+                    </div>
+                    <!-- Left part end -->
+
+                    <!-- Right part start -->
+                    <div class="col-12 col-md-6 p-3 p-md-4 form-box rounded-0">
+                        <div class="d-inline-block green px-3 py-1 my-2 my-md-3 border rounded-pill">
+                            <span style="color:#066533"><b>Administrator Area</b></span>
+                        </div>
+
+                        <h3 class="fw-bold mb-1">Welcome Admin</h3>
+                        <p class="small mb-3">Please enter your credentials to continue</p>
+
                         {% if messages %}
                         {% for m in messages %}
                         <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                            {{m}}
+                            {{ m }}
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                         {% endfor %}
                         {% endif %}
+
                         <form method="post">
                             {% csrf_token %}
-                            <small><b>Username/Email</b></small>
-                            <div class="form-floating p-0 mb-2">
-                                <input type="email" name="username" class="form-control" id="floatingInput"
-                                    placeholder="name@example.com">
-                                <label for="floatingInput"><i class="fa-solid fa-user" style="color:rgb(6, 56, 6)"></i>
-                                    &nbsp;Email
-                                    Username or email</label>
-                            </div>
-                            <b>Password</b>
-                            <div class="form-floating  p-0 mb-2">
-                                <input type="password" name="password" class="form-control" id="floatingpassword"
-                                    placeholder="name@example.com">
-                                <label for="floatingInput"><i class="fa-solid fa-lock"
-                                        style="color:rgb(16, 53, 27);"></i>
-                                    &nbsp;
-                                    password</label>
+                            <small class="d-block mb-1"><b>Username/Email</b></small>
+                            <div class="form-floating mb-3">
+                                <input type="text" name="username" class="form-control" id="floatingInput" placeholder="Username or email" required>
+                                <label for="floatingInput" class="text-dark">
+                                    <i class="fa-solid fa-user me-2" style="color:rgb(6, 56, 6)"></i>Username or email
+                                </label>
                             </div>
 
-                            <div class="row">
-                                <div class="col-sm-5"><input type="checkbox"><span style="font-size:small;">Remember
-                                        me</span></div>
-                                <div class="col-sm-2"></div>
-                                <div class="col-sm-5 for"><span style="color:rgb(26, 44, 26)"><b> Forgot
-                                            Password?</b></span></div>
-                                <div class="col-sm-12 mt-3">
-                                    <button type="submit" class="btn btn-success w-100"><a href="#"
-                                            class="no-underline"><span style="color:white;  font-size:13px;"><i
-                                                    class="fa fa-sign-in"></i> &nbsp;Admin
-                                                login</span></a></button>
-                                </div>
+                            <small class="d-block mb-1"><b>Password</b></small>
+                            <div class="form-floating mb-2">
+                                <input type="password" name="password" class="form-control" id="floatingpassword" placeholder="Password" required>
+                                <label for="floatingpassword" class="text-dark">
+                                    <i class="fa-solid fa-lock me-2" style="color:rgb(16, 53, 27);"></i>Password
+                                </label>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center my-3 flex-wrap gap-2">
+                                <label class="mb-0" style="font-size: small; cursor: pointer;">
+                                    <input type="checkbox" class="me-1"> Remember me
+                                </label>
+                                <a href="#" class="for text-decoration-none" style="color:rgb(26, 44, 26);"><b>Forgot Password?</b></a>
+                            </div>
+
+                            <!-- <a href="#"> hata diya taaki form properly submit ho -->
+                            <button type="submit" class="btn btn-success w-100 py-2" style="font-size: 14px;">
+                                <i class="fa fa-sign-in me-1"></i> Admin login
+                            </button>
                         </form>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12 top mt-3">
-                            <a href="{% url 'index' %}" class="no-underline">
-                                <span style="color:rgb(9, 34, 9)"> <i class="fa-solid fa-arrow-left"></i>Back to
-                                    portal</span>
+
+                        <div class="top mt-3">
+                            <a href="{% url 'index' %}" class="no-underline" style="color:rgb(9, 34, 9);">
+                                <i class="fa-solid fa-arrow-left me-1"></i>Back to portal
                             </a>
                         </div>
                     </div>
+                    <!-- Right part end -->
                 </div>
-                <!-- right end -->
             </div>
         </div>
     </div>
-    <!-- outer start -->
-    </div>
-    <script src="{% static 'js/bootstrap.js' %}"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
