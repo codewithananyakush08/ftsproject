@@ -89,7 +89,7 @@ p {
 
 /* Fixed width 300px hata kar responsive banaya */
 .form-box {
-    width: 100%;
+
     padding: 30px;
     border-radius: 0px 15px 15px 0px;
     background: rgba(255, 255, 255, 0.1);
